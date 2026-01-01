@@ -1,5 +1,5 @@
 if [ -z "${DRYRUN}" ]; then
-  fastboot $* getvar product 2>&1 | grep "^product: *kalama"
+  fastboot $* getvar product 2>&1 | grep "^product: *sun"
   if [ $? -ne 0  ] ; then echo "Missmatching image and device"; exit 1; fi
 else
   alias fastboot="echo 'fastboot$*'"
@@ -13,10 +13,10 @@ bl_partitions=(
 )
 
 prm_partitions=(
-  "abl" "aop" "aop_config" "bluetooth" "boot" "cpucp" "devcfg" "dsp"
+  "abl" "aop" "aop_config" "bluetooth" "boot" "cpucp" "cpucp_dtb" "devcfg" "dsp"
   "dtbo" "engineering_cdt" "featenabler" "hyp" "imagefv" "init_boot"
-  "keymaster" "modem" "oplus_sec" "oplusstanvbk" "qupfw" "recovery"
-  "shrm" "splash" "tz" "uefi" "uefisecapp" "vbmeta" "vbmeta_system"
+  "keymaster" "modem" "oplus_sec" "oplusstanvbk" "pdp" "pdp_cdb" "pvmfw" "qupfw" "recovery"
+  "shrm" "soccp_dcd" "soccp_debug" "splash" "spuservice" "tz" "uefi" "uefisecapp" "vbmeta" "vbmeta_system"
   "vbmeta_vendor" "vendor_boot" "xbl" "xbl_config" "xbl_ramdump"
 # "userdata" "misc"
 )
